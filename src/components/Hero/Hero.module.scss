@@ -1,0 +1,60 @@
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #007ce8 0%, #0194f3 60%, #1ba0e2 100%);
+  color: $color-white;
+  padding: $spacing-12 0 $spacing-16;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__container {
+    @include container;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  &__badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    color: $color-white;
+    padding: $spacing-1 $spacing-4;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    margin-bottom: $spacing-4;
+    letter-spacing: 0.4px;
+  }
+
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: $spacing-3;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-lg;
+    opacity: 0.92;
+    max-width: 680px;
+    margin: 0 auto;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-base;
+    }
+  }
+}

@@ -1,0 +1,153 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background-color: $color-white;
+  box-shadow: $shadow-sm;
+
+  &__container {
+    @include container;
+    @include flex-between;
+    height: 68px;
+    gap: $spacing-4;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    font-size: $font-size-xl;
+    font-weight: 800;
+    color: $color-primary;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  &__logo-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    background: $color-primary;
+    color: $color-white;
+    @include flex-center;
+    font-size: $font-size-base;
+    font-weight: 800;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-5;
+
+    @include respond-to(desktop) {
+      display: none;
+    }
+  }
+
+  &__nav-link {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+
+    @include respond-to(desktop) {
+      display: none;
+    }
+  }
+
+  &__btn {
+    padding: $spacing-2 $spacing-4;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &--login {
+      background: $color-white;
+      color: $color-primary;
+      border: 1px solid $color-primary;
+
+      &:hover {
+        background: $color-primary-light;
+      }
+    }
+
+    &--register {
+      background: $color-primary;
+      color: $color-white;
+      border: 1px solid $color-primary;
+
+      &:hover {
+        background: $color-primary-dark;
+      }
+    }
+  }
+
+  &__menu-toggle {
+    @include button-reset;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: $spacing-2;
+
+    @include respond-to(desktop) {
+      display: flex;
+    }
+  }
+
+  &__menu-bar {
+    width: 24px;
+    height: 2.5px;
+    background-color: $color-text-primary;
+    border-radius: 2px;
+  }
+
+  &__mobile-menu {
+    display: none;
+    background: $color-white;
+    border-top: 1px solid $color-border-light;
+    padding: $spacing-4;
+    box-shadow: $shadow-md;
+
+    &--open {
+      display: block;
+    }
+
+    @include respond-to(min-desktop) {
+      display: none;
+    }
+  }
+
+  &__mobile-link {
+    display: block;
+    padding: $spacing-3 0;
+    font-size: $font-size-base;
+    font-weight: 600;
+    border-bottom: 1px solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__mobile-actions {
+    display: flex;
+    gap: $spacing-3;
+    margin-top: $spacing-4;
+
+    button {
+      flex: 1;
+    }
+  }
+}
