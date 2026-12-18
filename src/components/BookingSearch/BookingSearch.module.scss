@@ -1,0 +1,127 @@
+.booking {
+  position: relative;
+  z-index: 10;
+  margin-top: -$spacing-10;
+
+  &__container {
+    @include container;
+  }
+
+  &__card {
+    background: $color-white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-lg;
+    overflow: hidden;
+  }
+
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid $color-border-light;
+    background: #fafbfc;
+  }
+
+  &__tab {
+    @include button-reset;
+    flex: 1;
+    padding: $spacing-4;
+    font-size: $font-size-base;
+    font-weight: 700;
+    color: $color-text-secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      color: $color-primary;
+      background: $color-white;
+      border-bottom-color: $color-primary;
+    }
+  }
+
+  &__body {
+    padding: $spacing-6;
+
+    @include respond-to(mobile) {
+      padding: $spacing-4;
+    }
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: $spacing-4;
+    align-items: end;
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-1;
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: 700;
+    color: $color-text-secondary;
+  }
+
+  &__input {
+    width: 100%;
+    padding: $spacing-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__submit {
+    padding: $spacing-3 $spacing-6;
+    background: $color-secondary;
+    color: $color-white;
+    border: none;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    cursor: pointer;
+    height: 44px;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: $color-secondary-hover;
+    }
+  }
+
+  &__error {
+    color: $color-danger;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    margin-top: $spacing-3;
+    display: none;
+
+    &--visible {
+      display: block;
+    }
+  }
+}
